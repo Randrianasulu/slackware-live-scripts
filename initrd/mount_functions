@@ -23,7 +23,7 @@ trymount()
 mount_all_discs()
 {
   # try to find all partitions and mount them
-  fdisk -l | egrep -io "^/dev/[a-z0-9]+" | while read LINE;
+  /sbin/fdisk -l | egrep -io "^/dev/[a-z0-9]+" | while read LINE;
   do
     trymount $LINE >/dev/null 2>/dev/null
   done
@@ -31,6 +31,11 @@ mount_all_discs()
 
 mount_cds()
 {
+  /sbin/modprobe libata atapi_enabled=1
+  /sbin/modprobe ahci
+  /sbin/modprobe sata_nv
+  /sbin/modprobe sata_sil
+  /sbin/modprobe sr_mod
   # try to find all CDROMs and mount them
   for DEVICE in `cat /proc/sys/dev/cdrom/info | egrep -i "drive name" | cut -d ":" -f 2-`
   do
@@ -41,7 +46,7 @@ mount_cds()
 swap_activate()
 {
   # try to find all swaps and activate them
-  fdisk -l | egrep "Linux swap" | egrep -o "^/dev/[a-z0-9]+" | while read LINE;
+  /sbin/fdisk -l | egrep "Linux swap" | egrep -o "^/dev/[a-z0-9]+" | while read LINE;
   do
     swapon $LINE >/dev/null 2>/dev/null
   done
