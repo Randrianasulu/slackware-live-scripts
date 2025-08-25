@@ -1,0 +1,14 @@
+#!/bin/bash
+# compressed directories (crams) will be stored here
+# (the folder will be erased!)
+CRAMSDIR=/tmp/liveCD_data
+
+# name of initrd image
+INITRDIMG=initrd.img
+
+# temporary folder for mounting initrd image
+# (the folder will be erased!)
+MOUNTDIR=/tmp/liveCD_mountdir
+
+# path to mkcramfs, for example /sbin/mkfs.cramfs
+mkcramfs=/usr/bin/mkcramfs

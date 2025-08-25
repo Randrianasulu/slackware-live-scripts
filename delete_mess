@@ -1,0 +1,89 @@
+#!/bin/bash
+#
+# delete_mess:    remove all files from installed slackware distribution
+#                 which are useless for me
+#                 (docs, qt examples, localization, locale-archive, ...)
+#
+# Author:	  Tomas Matejicek <http://www.slackware-live.org>
+#
+# This script is unsafe; run it only if you know what you are doing!
+# You have to chmod 0744 it to let it be executable.
+
+df
+
+echo "deleting useless files ..."
+rm -Rf /usr/doc/*
+cp ./LICENSE /usr/doc
+rm -Rf /etc/X11/app-defaults/*
+rm -Rf /usr/include/*
+rm -Rf /usr/man/{??,??_??}
+rm -Rf /usr/share/gtk-doc/*
+rm -Rf /usr/share/i18n/*
+rm -Rf /usr/share/locale/*
+rm -Rf /usr/share/gnome/html/gdk-pixbuf/*
+rm -Rf /usr/share/mc/mc.hlp.??
+rm -Rf /usr/share/mc/mc.hint.??
+rm -Rf /usr/X11R6/share/ImageMagick*/*
+rm -Rf /usr/X11R6/LessTif/*
+rm -Rf /usr/X11R6/include/*
+rm -Rf /usr/X11R6/lib/X11/icons/*
+rm -Rf /usr/X11R6/lib/X11/xedit/*
+rm -Rf /usr/X11R6/lib/X11/doc/*
+rm -Rf /usr/X11R6/lib/X11/locale/*
+rm -Rf /usr/lib/perl5/*/{pod,Pod}/*
+rm -Rf /usr/lib/qt/examples/*
+rm -Rf /usr/lib/qt/extensions/*
+rm -Rf /usr/lib/qt/include/*
+rm -Rf /usr/lib/qt/pics/*
+rm -Rf /usr/lib/qt/plugins/{src,designer}/*
+rm -Rf /usr/lib/qt/doc/*
+rm -Rf /usr/lib/qt/mkspecs/*
+rm -Rf /usr/lib/qt/tutorial/*
+rm -Rf /usr/lib/qt/bin/*
+rm -Rf /usr/lib/locale/locale-archive
+rm -Rf /usr/lib/bx/help/*
+rm -Rf /usr/share/ghostscript/*/{doc,examples}/*
+rm -Rf /usr/bin/gs-no-x11
+rm -Rf /opt/kde/share/doc/*
+rm -Rf /opt/kde/share/apps/kthememgr/Themes/*
+rm -Rf /opt/kde/bin/*.kss
+rm -Rf /opt/kde/share/wallpapers/*
+rm -Rf /opt/kde/include/*
+rm -Rf /opt/kde/share/locale/*/*/*.desktop
+rm -Rf /opt/kde/share/locale/all_languages
+rm -Rf /opt/kde/share/sounds/KDE_*
+rm -Rf /opt/kde/share/apps/kworldclock/*
+rm -Rf /opt/kde/share/apps/ksgmltools2/customization/*
+rm -Rf /opt/kde/share/apps/ksgmltools2/docbook/*
+rm -Rf /opt/kde/share/icons/{Locolor,Technical,ikons,kdeclassic,locolor,slick}
+rm -Rf /var/mail/*
+rm -Rf /usr/info/*
+rm -Rf /usr/man/man{2,3,4,6,9}/*
+rm -Rf /usr/man/man1/perl?*
+rm -Rf /etc/cron.daily/*
+rm -Rf /etc/termcap-BSD
+rm -Rf /etc/X11/XF86Config-*
+rm -Rf `find / -name *.h`
+rm -Rf `find / -name *.c`
+rm -Rf `ls /usr/X11R6/lib/X11/fonts/75dpi/* | grep "-"`
+
+cat /usr/man/whatis | egrep -v "\\(2.?\\)|\\(3.?\\)|\\(4.?\\)|\\(6.?\\)|\\(9.?\\)" >/usr/man/whatis.2
+mv -f /usr/man/whatis.2 /usr/man/whatis
+
+mkfontdir /usr/X11R6/lib/X11/fonts/*/
+/usr/X11R6/bin/fc-cache
+
+rm -Rf /usr/local/*
+
+# workaround for links versus lynx, with mc extension filter
+if [ ! -r /usr/bin/lynx ]; then
+  echo -e "#!/bin/bash\nlinks \$1 \"\$3\"" >/usr/bin/lynx
+  chmod 0755 /usr/bin/lynx
+fi
+
+ln -sf /opt/kde/bin/kghostview /usr/bin/xpdf
+ln -sf /opt/kde/bin/kview /usr/bin/ee
+
+df
+
+echo "done."

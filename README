@@ -1,0 +1,22 @@
+Welcome to Slackware-Live.org!
+This is a live (bootable) CD with Linux OS based on Slackware distribution.
+
+Author: Tomas Matejicek
+http://www.slackware-live.org
+
+Slackware-Live wallpapers by andre@toussaint.ch
+Other wallpapers downloaded from http://www.kdelook.org
+
+read devel/LIVECD_CREATE_HOWTO and isolinux/
+for information how to create your own livecd/create_bootiso
+
+You can also run this CD from DOS (in the case your CD cannot boot),
+start dos\linux.bat from the DOS prompt
+
+--
+see http://www.slackware-live.org
+    http://www.slackware.com
+    http://www.mplayerhq.hu
+    http://kopete.kde.org
+    http://www.rdesktop.org
+    http://www.xvid.org

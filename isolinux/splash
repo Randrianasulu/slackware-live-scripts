@@ -1,0 +1,16 @@
+
+*******************************************************************************
+|                                                                             |
+| >> Slackware-Live CD 2.9.0.21 is starting...         ..................     |
+|                                                    ........slackware.....   |
+| Just wait a while, it will try to autodetect      ................live....  |
+| all your hardware and mount all disks to /mnt    ..........      ....CD.... |
+|                                                  .........        ......... |
+| You can pass some special parameters to kernel;  ...190...        ......... |
+| For example if you wish to burn some CDs, type   ....MB....      .......... |
+| "linux hdc=ide-scsi" or "linux hdd=ide-scsi"      ........................  |
+| If you experienced problems running LiveCD, type   ......................   |
+| "linux nohotplug" to the following boot prompt       ..................     |
+|                                                                             |
+*******************************************************************************
+

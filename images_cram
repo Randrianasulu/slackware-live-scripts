@@ -1,0 +1,21 @@
+#!/bin/bash
+#
+# images_cram:    make compressed-ram images from all these directories
+#                 and save them to /tmp/liveCD
+#
+# Author:	  Tomas Matejicek <http://www.slackware-live.org>
+
+. ./settings
+
+echo "creating empty $CRAMSDIR..."
+rm -Rf $CRAMSDIR
+mkdir $CRAMSDIR
+
+echo "building cram images..."
+$mkcramfs /bin $CRAMSDIR/bin.img
+$mkcramfs /lib $CRAMSDIR/lib.img
+$mkcramfs /usr $CRAMSDIR/usr.img
+$mkcramfs /opt $CRAMSDIR/opt.img
+$mkcramfs /sbin $CRAMSDIR/sbin.img
+
+echo "all done."

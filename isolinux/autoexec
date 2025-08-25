@@ -1,0 +1,16 @@
+#!/bin/bash
+# This script is executed at the boot time.
+# you can make changes to this script for own after-boot-configuration.
+#
+# For example you can run this command:
+# configrestore /dev/fd0
+# to restore your configuration from a floppy
+
+echo "Running autoexec from LiveCD (see $LIVECD_PATH/autoexec for more) ..."
+
+#############################################################################
+#############################################################################
+#############################################################################
+#############################################################################
+#############################################################################
+#############################################################################

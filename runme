@@ -1,0 +1,64 @@
+#!/bin/bash
+#
+# This script will run all the other scripts
+# to create a LiveCD in /tmp/liveCD.iso ! :)
+#
+
+. ./settings
+. ./initrd/mount_functions
+
+echo "unmounting /mnt/*..."
+umount -l /mnt/* 2>/dev/null
+
+echo "creating initrd image..."
+cd initrd
+./initrd_create
+cd ..
+
+echo "deleting useless files..."
+if [ -x ./delete_mess ]; then
+   ./delete_mess
+else
+   echo "delete_mess script is disabled. Run \"chmod 0744 delete_mess\" at first"
+fi
+
+echo "This is the last chance to install some packages before compressing"
+echo "executables. Switch to a different console and install them."
+echo "You have 60 seconds from NOW, so hurry up :-) Press Enter to skip, ^Z suspend"
+read -t 60
+
+echo "compressing all executables..."
+./compress_executables
+
+echo "running ldconfig & font's cache update..."
+/sbin/ldconfig
+/usr/X11R6/bin/fc-cache
+
+echo "activating swap..."
+swap_activate
+
+echo "creating CRAM images (.img)..."
+./images_cram
+
+echo "copying files to $CRAMSDIR..."
+cp initrd/$INITRDIMG.gz $CRAMSDIR/initrd.gz
+rm initrd/$INITRDIMG.gz
+cp {LICENSE,README,changelog,root.tar.gz} $CRAMSDIR
+cp isolinux/* $CRAMSDIR
+cp -R {dos,devel} $CRAMSDIR
+
+if [ ! "`ls ../*.tar.gz 2>/dev/null | grep slacklive.scripts`" = "" ]; then
+   cp ../*.tar.gz $CRAMSDIR/devel
+fi
+
+echo "creating the list of all installed packages..."
+cd /var/log/packages
+ls -1 >$CRAMSDIR/installed_packages.txt
+
+echo "creating LiveCD ISO image..."
+cd $CRAMSDIR
+./create_bootiso /tmp/liveCD.iso
+
+cd /tmp
+echo "--------------------------------------"
+echo "Your ISO is created in /tmp/liveCD.iso"

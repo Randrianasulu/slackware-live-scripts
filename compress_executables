@@ -1,0 +1,24 @@
+#!/bin/bash
+# will compress all executable files by using /usr/bin/upx
+# Author: Tomas Matejicek <http://www.slackware-live.org/>
+# License: GNU General Public License
+
+function compress()
+{
+   ls -aAb1 $1 | while read FILE ; # list all files in directory
+   do
+     FILE="$1/$FILE"               # full path
+     if [ -L "$FILE" -o "`file \"$FILE\" 2>/dev/null | grep -i \"shell script\"`" != "" ]; then continue; fi
+     if [ -d "$FILE" ]; then echo "$FILE/..."; compress "$FILE"; continue; fi
+     if [ -x "$FILE" ]; then upx "$FILE" 2>/dev/null >/dev/null; fi
+   done
+}
+
+if [ ! -x /usr/bin/upx ]; then
+   echo "cannot find upx executable"
+   exit
+fi
+
+compress /usr
+compress /opt
+# compress /bin or /sbin is a bad thing ...
