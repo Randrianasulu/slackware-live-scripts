@@ -43,7 +43,9 @@ fi
 # the appropriate lines to /etc/pcmcia/scsi.opts.
 #
 if [ -x /etc/rc.d/rc.pcmcia ] ; then
+ if ! grep nopcmcia /proc/cmdline 1> /dev/null 2> /dev/null ; then
   . /etc/rc.d/rc.pcmcia start
+ fi  
   # The cards might need a little extra time here to initialize.
   if [ -r /var/run/cardmgr.pid ]; then
     sleep 5
